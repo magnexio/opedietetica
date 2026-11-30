@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111614" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>OPE Dietética Osakidetza</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f7a5a'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f3f5f1;
+    --bg2: #e3ebe4;
+    --card: #ffffff;
+    --ink: #17201c;
+    --muted: #66726c;
+    --line: #e1e6e1;
+    --soft: #f6f8f5;
+    --accent: #0f7a5a;
+    --accent-ink: #ffffff;
+    --ok: #13834f;
+    --ok-bg: #e0f3e8;
+    --bad: #c93a32;
+    --bad-bg: #fbe6e3;
+    --warn: #9a6100;
+    --warn-bg: #fff3d9;
+    --shadow: 0 1px 2px rgba(20,40,30,.05), 0 10px 30px rgba(20,40,30,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111614;
+      --bg2: #0b0f0d;
+      --card: #1a211e;
+      --ink: #ecf2ef;
+      --muted: #93a19a;
+      --line: #2a3430;
+      --soft: #212926;
+      --accent: #43c995;
+      --accent-ink: #06150f;
+      --ok: #4ccf8a;
+      --ok-bg: #163426;
+      --bad: #ff7b70;
+      --bad-bg: #3b1c1a;
+      --warn: #f3c46b;
+      --warn-bg: #3a2d12;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100dvh;
+    background: radial-gradient(1100px 560px at 50% -220px, var(--bg2), var(--bg) 70%) fixed, var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 14px; }
+  button { font: inherit; color: inherit; }
+
+  /* header */
+  header { padding: 12px 0 10px; display: grid; gap: 10px; }
+  .brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand h1 { font-size: 18px; margin: 0; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; }
+  .brand h1 .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .iconbtn { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 7px 10px;
+    font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; box-shadow: var(--shadow); }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 4px; gap: 4px; box-shadow: var(--shadow); }
+  .tabs button { border: 0; background: none; padding: 10px 8px; border-radius: 10px; cursor: pointer;
+    font-weight: 700; font-size: 15px; color: var(--muted); display: grid; gap: 1px; }
+  .tabs button small { font-weight: 500; font-size: 12px; opacity: .85; }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+
+  /* score bar */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px;
+    box-shadow: var(--shadow); display: flex; align-items: baseline; gap: 6px; justify-content: center; }
+  .stat b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .stat.ok b { color: var(--ok); } .stat.bad b { color: var(--bad); }
+  .progress { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; display: flex; }
+  .progress i { display: block; height: 100%; transition: width .3s; }
+  .progress .p-ok { background: var(--ok); } .progress .p-bad { background: var(--bad); }
+
+  /* card */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+    padding: 18px 16px 16px; margin-top: 4px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .num { font-size: 13px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+    padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .jump input { width: 64px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--soft);
+    color: var(--ink); font: inherit; font-size: 14px; text-align: center; }
+  .q { font-size: 17.5px; font-weight: 650; line-height: 1.4; margin: 0 0 16px; text-wrap: pretty; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; text-align: left; width: 100%;
+    border: 1.5px solid var(--line); background: var(--soft); border-radius: 14px; padding: 12px 12px; cursor: pointer;
+    font-size: 15.5px; line-height: 1.4; transition: border-color .15s, background .15s, transform .06s; }
+  .opt:active { transform: scale(.99); }
+  @media (hover: hover) { .opt:not(:disabled):hover { border-color: var(--accent); } }
+  .opt .l { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+    font-size: 14px; background: var(--card); border: 1.5px solid var(--line); color: var(--muted); }
+  .opt:disabled { cursor: default; }
+  .opt.right { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.right .l { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt.dim { opacity: .55; }
+  .note { margin-top: 12px; font-size: 13px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); }
+  .feedback { margin-top: 14px; font-weight: 700; font-size: 15px; min-height: 22px; }
+  .feedback.ok { color: var(--ok); } .feedback.bad { color: var(--bad); }
+  .nav { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 12px; }
+  .btn { border: 0; border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:disabled { opacity: .4; cursor: default; }
+  .btn.ghost { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+
+  .done { text-align: center; padding: 18px 4px 6px; }
+  .done .big { font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .done p { color: var(--muted); }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; }
+  footer button { background: none; border: 0; color: var(--bad); text-decoration: underline; cursor: pointer; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1><span class="dot"></span>OPE Dietética · Osakidetza</h1>
+      <button class="iconbtn" id="failedBtn" title="Repasar solo las falladas">Falladas</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-b="comun">General<small>200 preguntas</small></button>
+      <button role="tab" data-b="especifica">Específica<small>500 preguntas</small></button>
+    </div>
+    <div class="stats">
+      <div class="stat ok"><b id="sOk">0</b><span>aciertos</span></div>
+      <div class="stat bad"><b id="sBad">0</b><span>fallos</span></div>
+      <div class="stat"><b id="sPct">–</b><span>nota</span></div>
+    </div>
+    <div class="progress" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+  </header>
+
+  <main class="card" id="card">
+    <div id="quiz">
+      <div class="meta">
+        <span class="num" id="num"></span>
+        <label class="jump">Ir a <input id="jump" type="number" inputmode="numeric" min="1"></label>
+      </div>
+      <p class="q" id="q"></p>
+      <div class="opts" id="opts"></div>
+      <div class="note hidden" id="note"></div>
+      <div class="feedback" id="fb"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev" aria-label="Anterior">‹</button>
+        <button class="btn primary" id="next">Siguiente ›</button>
+      </div>
+    </div>
+    <div class="done hidden" id="done"></div>
+  </main>
+  <footer>
+    <span id="foot"></span> · <button id="reset">Reiniciar esta parte</button>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const L = 'abcd';
+const KEY = 'opedietetica.v1.';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch {} },
+};
+
+let bank = store.get('bank', 'comun');
+// state per bank: { pos, ans: {questionNumber: chosenIndex}, failedMode }
+let st;
+
+function load() {
+  st = store.get('st.' + bank, null) || { pos: 0, ans: {}, failedMode: false };
+}
+function save() { store.set('st.' + bank, st); store.set('bank', bank); }
+
+const Q = () => QUESTIONS[bank];
+function list() {
+  if (!st.failedMode) return Q();
+  return Q().filter(q => st.failedSet && st.failedSet.includes(q.n));
+}
+
+function stats() {
+  let ok = 0, bad = 0;
+  for (const q of Q()) {
+    const a = st.ans[q.n];
+    if (a === undefined) continue;
+    a === q.a ? ok++ : bad++;
+  }
+  return { ok, bad };
+}
+
+function renderStats() {
+  const { ok, bad } = stats();
+  const tot = Q().length;
+  $('sOk').textContent = ok;
+  $('sBad').textContent = bad;
+  $('sPct').textContent = ok + bad ? Math.round(100 * ok / (ok + bad)) + '%' : '–';
+  $('pOk').style.width = (100 * ok / tot) + '%';
+  $('pBad').style.width = (100 * bad / tot) + '%';
+  $('foot').textContent = `${ok + bad} de ${tot} respondidas`;
+  $('failedBtn').textContent = st.failedMode ? 'Ver todas' : `Falladas${bad ? ' (' + bad + ')' : ''}`;
+}
+
+function render() {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.b === bank));
+  const qs = list();
+  renderStats();
+  if (st.pos >= qs.length) return renderDone();
+  $('quiz').classList.remove('hidden');
+  $('done').classList.add('hidden');
+  const q = qs[st.pos];
+  $('num').textContent = st.failedMode
+    ? `Fallada ${st.pos + 1} / ${qs.length} · nº ${q.n}`
+    : `Pregunta ${q.n} / ${Q().length}`;
+  $('jump').max = Q().length;
+  $('jump').value = '';
+  $('q').textContent = q.q;
+  const chosen = st.failedMode ? st.retry?.[q.n] : st.ans[q.n];
+  const answered = chosen !== undefined;
+  $('opts').innerHTML = '';
+  q.o.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="l">${L[i].toUpperCase()}</span><span></span>`;
+    b.lastChild.textContent = txt;
+    if (answered) {
+      b.disabled = true;
+      if (i === q.a) b.classList.add('right');
+      else if (i === chosen) b.classList.add('wrong');
+      else b.classList.add('dim');
+    }
+    b.onclick = () => answer(q, i);
+    $('opts').appendChild(b);
+  });
+  const fb = $('fb');
+  if (answered) {
+    const ok = chosen === q.a;
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    fb.textContent = ok ? '✓ ¡Correcta!' : `✗ Incorrecta · la correcta es la ${L[q.a].toUpperCase()}`;
+  } else { fb.className = 'feedback'; fb.textContent = ''; }
+  const note = $('note');
+  if (answered && q.p !== undefined) {
+    note.textContent = `Ojo: en el temario está marcada la ${L[q.a].toUpperCase()}, pero la plantilla de respuestas indica la ${L[q.p].toUpperCase()}.`;
+    note.classList.remove('hidden');
+  } else note.classList.add('hidden');
+  $('prev').disabled = st.pos === 0;
+  $('next').textContent = st.pos === qs.length - 1 ? 'Terminar ›' : (answered ? 'Siguiente ›' : 'Saltar ›');
+}
+
+function answer(q, i) {
+  if (st.failedMode) { st.retry = st.retry || {}; st.retry[q.n] = i; if (i === q.a) st.ans[q.n] = i; }
+  else st.ans[q.n] = i;
+  if (navigator.vibrate) navigator.vibrate(i === q.a ? 15 : [30, 40, 30]);
+  save(); render();
+}
+
+function renderDone() {
+  $('quiz').classList.add('hidden');
+  const d = $('done'); d.classList.remove('hidden');
+  const { ok, bad } = stats();
+  const pct = ok + bad ? Math.round(100 * ok / (ok + bad)) : 0;
+  d.innerHTML = st.failedMode
+    ? `<div class="big">✓</div><p>Has repasado las falladas.</p>`
+    : `<div class="big">${pct}%</div><p>${ok} aciertos y ${bad} fallos de ${Q().length} preguntas.</p>`;
+  const again = document.createElement('button');
+  again.className = 'btn primary'; again.textContent = st.failedMode ? 'Volver a todas' : 'Volver al principio';
+  again.onclick = () => { if (st.failedMode) st.failedMode = false; st.pos = 0; save(); render(); };
+  d.appendChild(again);
+}
+
+$('next').onclick = () => { st.pos++; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+$('prev').onclick = () => { if (st.pos > 0) { st.pos--; save(); render(); } };
+$('jump').onchange = e => {
+  const n = parseInt(e.target.value, 10);
+  if (!n || n < 1 || n > Q().length) return;
+  st.failedMode = false; st.pos = n - 1; save(); render();
+};
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  if (b.dataset.b === bank) return;
+  bank = b.dataset.b; load(); save(); render();
+});
+$('failedBtn').onclick = () => {
+  if (st.failedMode) { st.failedMode = false; st.pos = st.mainPos || 0; }
+  else {
+    const failed = Q().filter(q => st.ans[q.n] !== undefined && st.ans[q.n] !== q.a).map(q => q.n);
+    if (!failed.length) { alert('No tienes preguntas falladas en esta parte.'); return; }
+    st.mainPos = st.pos; st.failedMode = true; st.failedSet = failed; st.retry = {}; st.pos = 0;
+  }
+  save(); render();
+};
+$('reset').onclick = () => {
+  if (!confirm('¿Borrar todas tus respuestas de esta parte y empezar desde la 1?')) return;
+  st = { pos: 0, ans: {}, failedMode: false }; save(); render();
+};
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  const idx = L.indexOf(k);
+  const btns = $('opts').children;
+  if (idx >= 0 && btns[idx] && !btns[idx].disabled) btns[idx].click();
+  else if (k === 'enter' || k === 'arrowright') $('next').click();
+  else if (k === 'arrowleft') $('prev').click();
+});
+
+load(); render();
+</script>
+</body>
+</html>
