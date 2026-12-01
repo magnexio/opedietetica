@@ -253,8 +253,8 @@ function render() {
     fb.textContent = ok ? '✓ ¡Correcta!' : `✗ Incorrecta · la correcta es la ${L[q.a].toUpperCase()}`;
   } else { fb.className = 'feedback'; fb.textContent = ''; }
   const note = $('note');
-  if (answered && q.p !== undefined) {
-    note.textContent = `Ojo: en el temario está marcada la ${L[q.a].toUpperCase()}, pero la plantilla de respuestas indica la ${L[q.p].toUpperCase()}.`;
+  if (answered && q.m !== undefined) {
+    note.textContent = `Ojo: la plantilla de respuestas da la ${L[q.a].toUpperCase()}, pero en los apuntes estaba marcada la ${L[q.m].toUpperCase()}.`;
     note.classList.remove('hidden');
   } else note.classList.add('hidden');
   $('prev').disabled = st.pos === 0;
